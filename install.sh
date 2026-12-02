@@ -44,6 +44,8 @@ exec /opt/phoneintel-pro/venv/bin/python3 /opt/phoneintel-pro/phoneintel.py "$@"
 EOF
 sudo chmod 755 /usr/local/bin/phoneintel
 
+sudo chown -R $USER:$USER /opt/phoneintel-pro
+
 # 5. Create system-wide 'phoneintel-web' server command
 sudo tee /usr/local/bin/phoneintel-web > /dev/null << 'EOF'
 #!/usr/bin/env bash

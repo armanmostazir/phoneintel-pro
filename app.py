@@ -159,14 +159,14 @@ def normalize_phone(raw: str, default_region: str | None = None) -> NormalizedPh
 
 
 async def query_twilio(phone: NormalizedPhone, client: httpx.AsyncClient) -> ProviderFinding:
- t0 = time.perf_counter()
- url = "https://lookups.twilio.com/v2/PhoneNumbers/" + quote(phone.e164) + "?Fields=line_type_intelligence"
- try:
+    t0 = time.perf_counter()
+    url = "https://lookups.twilio.com/v2/PhoneNumbers/" + quote(phone.e164) + "?Fields=line_type_intelligence"
+    try:
         resp = await client.get(url, auth=(settings.twilio_account_sid, settings.twilio_auth_token))
         ms = int((time.perf_counter() - t0) * 1000)
         if resp.status_code != 200:
             return ProviderFinding(provider="twilio_lookup_v2", ok=False, latency_ms=ms, error=f"HTTP {resp.status_code}")
-        body = resp.json()
+            body = resp.json()
         lti = body.get("line_type_intelligence") or {}
         return ProviderFinding(
             provider="twilio_lookup_v2",
@@ -178,14 +178,14 @@ async def query_twilio(phone: NormalizedPhone, client: httpx.AsyncClient) -> Pro
                 "line_type": lti.get("type"),
             },
         )
-     except Exception as exc:
-        return ProviderFinding(provider="twilio_lookup_v2", ok=False, latency_ms=int((time.perf_counter() - t0) * 1000), error=type(exc).__name__)
+    except Exception as exc:
+            return ProviderFinding(provider="twilio_lookup_v2", ok=False, latency_ms=int((time.perf_counter() - t0) * 1000), error=type(exc).__name__)
 
 
 async def query_numverify(phone: NormalizedPhone, client: httpx.AsyncClient) -> ProviderFinding:
     t0 = time.perf_counter()
     url = "https://apilayer.net" + "/api/validate"
-   params = {"access_key": settings.numverify_api_key, "number": phone.e164.lstrip("+"), "format": 1}
+    params = {"access_key": settings.numverify_api_key, "number": phone.e164.lstrip("+"), "format": 1}
     try:
         resp = await client.get(url, params=params)
         ms = int((time.perf_counter() - t0) * 1000)
