@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic-settings
+httpx
+redis
+sqlalchemy
+aiosqlite
+phonenumbers
+rich
