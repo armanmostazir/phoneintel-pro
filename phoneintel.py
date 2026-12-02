@@ -55,7 +55,13 @@ def cmd_lookup(args: argparse.Namespace) -> int:
 
     api_key = args.api_key or os.getenv("PHONEINTEL_API_KEY", "secret123")
     api_url = args.url or os.getenv("PHONEINTEL_API_URL", "http://localhost:8000")
-    data = api_lookup(api_url, api_key, args.phone, args.purpose, args.consent_ref, args.region)
+    try:
+        data = api_lookup(api_url, api_key, args.phone, args.purpose, args.consent_ref, args.region)
+    except Exception:
+        console.print("[yellow][!] Web server offline. Falling back to local offline database...[/yellow]")
+        res = parse_offline(args.phone, args.region)
+        console.print(Panel.fit(json.dumps(res, indent=2), title="Offline Numbering Plan"))
+        return 0
 
     if args.json:
         print(json.dumps(data, indent=2))
@@ -140,3 +146,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
