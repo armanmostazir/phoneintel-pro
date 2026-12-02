@@ -178,7 +178,7 @@ async def query_twilio(phone: NormalizedPhone, client: httpx.AsyncClient) -> Pro
                 "line_type": lti.get("type"),
             },
         )
-    except Exception as exc:
+     except Exception as exc:
         return ProviderFinding(provider="twilio_lookup_v2", ok=False, latency_ms=int((time.perf_counter() - t0) * 1000), error=type(exc).__name__)
 
 
