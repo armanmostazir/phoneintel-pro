@@ -12,7 +12,7 @@ Authorized Telecom Validation, OSINT Enrichment & Risk Triage Platform (Web Dash
 ## Installation on Kali Linux
 
 ```bash
-git clone https://github.com
+git clone https://github.com/armanmostazir/phoneintel-pro.git
 cd phoneintel-pro
 chmod 755 install.sh
 ./install.sh
