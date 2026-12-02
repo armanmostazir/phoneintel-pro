@@ -159,8 +159,8 @@ def normalize_phone(raw: str, default_region: str | None = None) -> NormalizedPh
 
 
 async def query_twilio(phone: NormalizedPhone, client: httpx.AsyncClient) -> ProviderFinding:
-    t0 = time.perf_counter()
-        url = "https://lookups.twilio.com/v2/PhoneNumbers/" + quote(phone.e164) + "?Fields=line_type_intelligence"
+ t0 = time.perf_counter()
+ url = "https://lookups.twilio.com/v2/PhoneNumbers/" + quote(phone.e164) + "?Fields=line_type_intelligence"
  try:
         resp = await client.get(url, auth=(settings.twilio_account_sid, settings.twilio_auth_token))
         ms = int((time.perf_counter() - t0) * 1000)
@@ -184,7 +184,7 @@ async def query_twilio(phone: NormalizedPhone, client: httpx.AsyncClient) -> Pro
 
 async def query_numverify(phone: NormalizedPhone, client: httpx.AsyncClient) -> ProviderFinding:
     t0 = time.perf_counter()
-        url = "https://apilayer.net" + "/api/validate"
+    url = "https://apilayer.net" + "/api/validate"
    params = {"access_key": settings.numverify_api_key, "number": phone.e164.lstrip("+"), "format": 1}
     try:
         resp = await client.get(url, params=params)
@@ -204,7 +204,7 @@ async def query_numverify(phone: NormalizedPhone, client: httpx.AsyncClient) -> 
 
 async def query_ipqs(phone: NormalizedPhone, client: httpx.AsyncClient) -> ProviderFinding:
     t0 = time.perf_counter()
-        url = "https://www.ipqualityscore.com" + "/api/json/phone/" + settings.ipqs_api_key + "/" + quote(phone.e164)
+    url = "https://www.ipqualityscore.com" + "/api/json/phone/" + settings.ipqs_api_key + "/" + quote(phone.e164)
     try:
         resp = await client.get(url)
         ms = int((time.perf_counter() - t0) * 1000)
